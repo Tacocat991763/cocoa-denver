@@ -24,7 +24,7 @@ import Footer from "../../components/Footer.astro";
 import SiteBackground from "../../components/SiteBackground.astro";
 import WobblyImage from "../../components/WobblyImage.astro";
 import DrawnArrow from "../../components/DrawnArrow.astro";
-import EventMap from "../../components/EventMap.astro";
+import Countdown from "./_Countdown.astro";
 import SignupButton from "../../components/SignupButton.astro";
 import { cubic, polyline } from "../../lib/wobble";
 // ▶ TODO (optional): logo.png in this folder is the standard Cocoa logo. Leave it as
@@ -303,14 +303,14 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
           <SignupButton label="Sign up for free!" class="text-cta font-semibold" />
         </section>
 
-        <figure id="map" class="relative w-full max-w-md lg:w-[min(calc(27*var(--page-vw)),55vh)] lg:max-w-none lg:shrink-0">
-          {/* "Find an event near you!" label + a hand-drawn arrow curving into the map.
+        <figure class="relative w-full max-w-md lg:w-[min(calc(27*var(--page-vw)),55vh)] lg:max-w-none lg:shrink-0">
+          {/* "Cocoa is brewing!" label + a hand-drawn arrow curving into the countdown.
               Hidden below lg, like the site's other arrows (see DESIGN.md). */}
           <div class="absolute right-full bottom-[18%] mr-[3%] hidden w-[66%] text-chocolate-500 lg:block">
-            {/* The paragraph is only as wide as "event", centred on the arrow's start (2% across);
+            {/* The paragraph is only as wide as "is", centred on the arrow's start (2% across);
                 the other words hang off each side. */}
             <p class="relative ml-[2%] w-max -translate-x-1/2 -rotate-[6deg] whitespace-nowrap font-display text-[clamp(1.125rem,calc(1.75*var(--page-vw)),2.2rem)] leading-tight">
-              <span class="absolute right-full">Find an&nbsp;</span>event<span class="absolute left-full">&nbsp;near you!</span>
+              <span class="absolute right-full">Cocoa&nbsp;</span>is<span class="absolute left-full">&nbsp;brewing!</span>
             </p>
             <DrawnArrow
               lines={mapArrow}
@@ -322,9 +322,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
             />
           </div>
 
-          {/* A map of every Cocoa event, so attendees can find the one nearest them.
-              Pins load from /api/map-pins.json, same as the main site. */}
-          <EventMap class="w-full" />
+          <Countdown />
         </figure>
       </div>
     </div>
