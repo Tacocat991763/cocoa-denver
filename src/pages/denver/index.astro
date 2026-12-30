@@ -61,7 +61,7 @@ const event = {
   date: "Jan 16th, 2027",
 
   // ▶ TODO: the hours on the day, e.g. "10:00 AM – 6:00 PM".
-  time: "9AM – 5PM",
+  time: "9:00 AM – 5:00 PM",
 
   // The sign-up link is shared across every event page — set once in
   // src/lib/site.ts (signupUrl), not here.
@@ -70,22 +70,22 @@ const event = {
   venue: {
     name: "denhac",
     address: "700 Kalamath St, Denver, CO 80204",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=denhac"
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=denhac+700+Kalamath+St+Denver+CO+80204"
   },
 
   // ▶ TODO: a one-line welcome for your city. Keep it warm and cosy.
   intro:
-    "Come build your first personal website with us in Denver(FREE STICKERS!!) No coding experience needed — just bring a laptop and yourself.",
+    "Come build your first personal website with us in Denver — with free stickers! No coding experience needed — just bring a laptop and yourself.",
 
   // ▶ TODO: your day's schedule. Add or remove rows freely.
   schedule: [
-    { time: "09:00AM", activity: "Doors open, grab a snack and settle in" },
-    { time: "09:30 AM", activity: "Welcome + intro workshop: your first web page" },
+    { time: "9:00 AM", activity: "Doors open, grab a snack and settle in" },
+    { time: "9:30 AM", activity: "Welcome + intro workshop: your first web page" },
     { time: "12:30 PM", activity: "Lunch (on us!)" },
-    { time: "01:30 PM", activity: "Build time — make it yours, with mentors on hand" },
-    { time: "04:30 PM", activity: "Show & tell: share what you made" },
-    { time: "04:45 PM", activity: "Wrap up, prizes and goodbyes" },
-    { time: "05:00 PM", activity: "Event ends" },
+    { time: "1:30 PM", activity: "Build time — make it yours, with mentors on hand" },
+    { time: "4:30 PM", activity: "Show & tell: share what you made" },
+    { time: "4:45 PM", activity: "Wrap up, prizes and goodbyes" },
+    { time: "5:00 PM", activity: "Event ends" },
   ],
 
   // ▶ TODO: your organizing team. Replace photos/names/roles. Add as many as you like.
@@ -96,7 +96,7 @@ const event = {
     {
       question: "Where exactly is it?",
       answer:
-        'At denhac <a href="#details">see the details above</a> for the full address and a map link.',
+        'At denhac — <a href="#details">see the details above</a> for the full address and a map link.',
     },
     {
       question: "How much does it cost?",
@@ -109,7 +109,7 @@ const event = {
     {
       question: "I have another question!",
       answer:
-        'Email us at <a href="mailto:denver.cocoa@hackclub.com">denver.cocoa@hackclub.com</a>, or ask in #cocoa on the <a href="https://hackclub.com/slack">Hack Club Slack</a>. More answers are on the <a href="https://cocoa.hackclub.com/#faq">main Cocoa FAQ</a>.',
+        'Email us at <a href="mailto:denver@cocoa.hackclub.com">denver@cocoa.hackclub.com</a>, or ask in #cocoa on the <a href="https://hackclub.com/slack">Hack Club Slack</a>. More answers are on the <a href="https://cocoa.hackclub.com/#faq">main Cocoa FAQ</a>.',
     },
     {
       question: "Can I bring a friend?",
@@ -140,35 +140,17 @@ const event = {
         "Please let us know your dietary restrictions when you sign up, and we'll do our best to accommodate you.",
     },
     {
-      question: "Can I bring my own laptop?",
-      answer:
-        "Yes, please bring your own laptop. We'll provide the necessary software and tools for the event.",
-    },
-    {
       question: "Will there be mentors available?",
       answer:
         "Yes! We will have experienced mentors available throughout the event to help you with your projects.",
     },
   ],
 };
-// Nav: local sections on this page, plus a link back to the main Cocoa site.
+// Nav: local sections on this page. The logo links back to the main Cocoa site.
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Details", href: "#details" },
   { label: "Schedule", href: "#schedule" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Sign up", href: "#signup" },
-  { label: "Cocoa home", href: "https://cocoa.hackclub.com" },
-  { label: "Hack Club home", href: "https://hackclub.com" },
-  { label: "Slack", href: "https://hackclub.com/slack" },
-  { label: "GitHub", href: "https://github.com/hackclub" },
-  { label: "Example Site", href: "tbd" },
-  { label: "Example Code", href: "tbd" },
-  { label: "Example Assets", href: "tbd" },
-  { label: "attendees", href: "signups coming soon..." },
-  { label: "mentors", href: "from denhac!!" },
-  { label: "volunteers", href: "mailto:denver@cocoa.hackclub.com" },
-  { label: "resources", href: "https://cocoa.hackclub.com/resources" }
 ];
 
 // Past Hack Club events, same as the main site's "past events" row. Shared across every
@@ -223,7 +205,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
         <h1 class="w-4/5 max-w-sm lg:mt-[5vh] lg:w-[min(calc(31*var(--page-vw)),63vh)] lg:max-w-none">
           {/* Logo links back to the main Cocoa site */}
           <a href="https://cocoa.hackclub.com">
-            <Image src={logo} alt="Hack Club Cocoa" loading="eager" fetchpriority="high" class="h-auto w-full" />
+            <Image src={logo} alt="Hack Club Cocoa Denver" width={960} loading="eager" fetchpriority="high" class="h-auto w-full" />
           </a>
         </h1>
 
@@ -245,7 +227,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
         </nav>
       </header>
 
-      <div id="content" tabindex="-1" class="outline-none flex flex-1 flex-col items-center gap-[6vh] text-center lg:flex-row lg:justify-between lg:text-left">
+      <div id="content" tabindex="-1" class="outline-none flex flex-col items-center gap-[6vh] text-center lg:flex-row lg:justify-between lg:text-left">
         <section class="flex flex-col items-center gap-[4vh] lg:items-start">
           <h2 class="max-w-[20ch] font-display text-hero leading-tight text-balance">
             Build your first personal website in {event.city}!
@@ -275,8 +257,10 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
           {/* "Find an event near you!" label + a hand-drawn arrow curving into the map.
               Hidden below lg, like the site's other arrows (see DESIGN.md). */}
           <div class="absolute right-full bottom-[18%] mr-[3%] hidden w-[66%] text-chocolate-500 lg:block">
-            <p class="-rotate-[6deg] text-center font-display text-[clamp(1rem,calc(1.5*var(--page-vw)),1.875rem)] leading-tight">
-              Find an event near you! Or not...sad tho...
+            {/* The paragraph is only as wide as "event", centred on the arrow's start (2% across);
+                the other words hang off each side. */}
+            <p class="relative ml-[2%] w-max -translate-x-1/2 -rotate-[6deg] whitespace-nowrap font-display text-[clamp(1.125rem,calc(1.75*var(--page-vw)),2.2rem)] leading-tight">
+              <span class="absolute right-full">Find an&nbsp;</span>event<span class="absolute left-full">&nbsp;near you!</span>
             </p>
             <DrawnArrow
               lines={mapArrow}
@@ -304,7 +288,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
             <p class="text-card-body leading-snug">
               Cocoa is a free, beginner-friendly website jam by Hack Club. In one cosy day you'll build
               and publish your very own personal website — your customisable corner of the internet —
-              with workshops, mentors, snacks and new friends. YAWR!
+              with workshops, mentors, snacks and new friends.
             </p>
           </Card>
 
@@ -353,7 +337,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
           </a>
         </Card>
 
-        <Card class="flex flex-col items-center justify-center text-center" data-reveal>
+        <Card class="text-center" data-reveal>
           <h3 class="mb-[0.5em] font-display text-card-title leading-tight">Cost</h3>
           <p class="text-card-body leading-snug">Free! Food, snacks and good vibes included.</p>
         </Card>
@@ -397,7 +381,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
         <Card class="w-full lg:w-[64%]" data-reveal>
           <h2 class="font-display text-card-heading leading-snug">
             Hack Club has helped teens organize hundreds of events globally! Check out some past
-            events! YAWR!
+            events!
           </h2>
         </Card>
       </div>
@@ -433,7 +417,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
     {/* ───────────────────────── FAQ ───────────────────────── */}
     <section id="faq" class="@container mx-auto max-w-page px-gutter py-[6vh]">
       <Card class="mx-auto w-full max-w-2xl text-center lg:w-[40%] lg:max-w-none" data-reveal>
-        <h2 class="font-display text-card-heading leading-tight">Questions? YAWR!</h2>
+        <h2 class="font-display text-card-heading leading-tight">Questions?</h2>
       </Card>
 
       {/* Collapse accordion — same pattern as the main site's FAQ. Sharing name="faq"
@@ -472,7 +456,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
     {/* ───────────────────────── SIGN-UP CTA ───────────────────────── */}
     <section id="signup" class="@container mx-auto max-w-page px-gutter py-[6vh]">
       <Card class="mx-auto flex max-w-2xl flex-col items-center gap-[1em] text-center lg:max-w-3xl" data-reveal>
-        <h2 class="font-display text-card-heading leading-tight">Ready to build your corner of the internet? YAWR!</h2>
+        <h2 class="font-display text-card-heading leading-tight">Ready to build your corner of the internet?</h2>
         <p class="text-card-body leading-snug">Join us in {event.city} on {event.date}. It's free, and all are welcome!</p>
         <SignupButton label={`Sign up for Cocoa ${event.city}!`} class="mt-[0.5em] text-cta font-semibold" />
       </Card>
