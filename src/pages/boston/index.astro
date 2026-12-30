@@ -20,12 +20,16 @@ import EventMap from "../../components/EventMap.astro";
 import SignupButton from "../../components/SignupButton.astro";
 import { cubic, polyline, wobblyLine, wobblyOutline } from "../../lib/wobble";
 import logo from "./logo.png";
+import ssojetLogo from "./ssojet.svg";
+import mailazyLogo from "./mailazy.png";
+import paperLogo from "./paper.svg";
+import masterDevLogo from "./master-dev.svg";
+import craftpixLogo from "./craftpix.svg";
 import pcbwayLogo from "./pcbway.svg";
 import codecraftersLogo from "./codecrafters.svg";
 import wixLogo from "./wix.png";
+import cleanshotLogo from "./cleanshot.png";
 import letsRoamLogo from "./lets-roam.png";
-import displayFont from "./fonts/cherry-bomb-one-latin.woff2?url";
-import bodyFont from "./fonts/fredoka-latin.woff2?url";
 import venuePhoto from "./venue.jpg";
 
 import scrapyard from "../../assets/scrapyard.png";
@@ -99,37 +103,50 @@ const event = {
   // A sponsor without a `logo` shows as a gray box with its name. To swap in the real one, put
   // the file in this folder, import it at the top and set `logo`. `href` makes the tile a link,
   // and `blurb` is one line of text under it. `logoSize` shrinks a heavy logo that would outweigh
-  // the others at full size.
-  sponsors: [
-    // TODO: hidden until Paper sends a logo and/or `blurb`, expected before Jan 1. Set them (and
-    // `href`, if they want a link) and uncomment.
-    // TODO: all attendees get free Paper Pro access. Say how to redeem it once Paper tells us.
-    // { name: "Paper" },
-    {
-      name: "CodeCrafters",
-      href: "https://codecrafters.io",
-      logo: codecraftersLogo,
-    },
-    {
-      name: "Wix",
-      href: "https://www.wix.com",
-      logo: wixLogo,
-      logoSize: "size-[58%]",
-    },
-    {
-      name: "Let's Roam",
-      href: "https://www.letsroam.com",
-      logo: letsRoamLogo,
-      logoSize: "size-[80%]",
-    },
-    { name: "PCBWay", href: "https://www.pcbway.com/", logo: pcbwayLogo },
+  // the others at full size. One list per tier, top tier first.
+  sponsorTiers: [
+    [
+      // TODO: all attendees get free Paper Pro access. Say how to redeem it once Paper tells us.
+      { name: "Paper", href: "https://paper.design", logo: paperLogo },
+      { name: "SSOJet", href: "https://ssojet.com", logo: ssojetLogo },
+    ],
+    [
+      { name: "Mailazy", href: "https://mailazy.com", logo: mailazyLogo },
+      {
+        name: "CodeCrafters",
+        href: "https://codecrafters.io",
+        logo: codecraftersLogo,
+      },
+      {
+        name: "Wix",
+        href: "https://www.wix.com",
+        logo: wixLogo,
+        logoSize: "size-[58%]",
+      },
+      {
+        name: "Let's Roam",
+        href: "https://www.letsroam.com",
+        logo: letsRoamLogo,
+        logoSize: "size-[80%]",
+      },
+      { name: "CleanShot X", href: "https://cleanshot.com", logo: cleanshotLogo },
+    ],
+    [
+      {
+        name: "CraftPix",
+        href: "https://craftpix.net/?utm_source=cocoa.hackclub.com&utm_medium=gamejam&utm_campaign=hackclub",
+        logo: craftpixLogo,
+      },
+      { name: "Master.dev", href: "https://master.dev", logo: masterDevLogo },
+      { name: "PCBWay", href: "https://www.pcbway.com/", logo: pcbwayLogo },
+    ],
   ] as {
     name: string;
     href?: string;
     logo?: ImageMetadata;
     logoSize?: string;
     blurb?: string;
-  }[],
+  }[][],
 
   faqs: [
     {
@@ -162,7 +179,7 @@ const navLinks = [
   { label: "About", href: "#about" },
   { label: "Details", href: "#details" },
   { label: "Schedule", href: "#schedule" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Day of", href: "/day-of" },
 ];
 
 const pastEvents = [
@@ -258,19 +275,19 @@ const roundel = wobblyOutline({
 
 // Seeds for this page's wobbly frames and lines use the 900 block (and 1000s and 2000s for
 // the dashes of the rules above).
+
+// Sponsor tiles shrink with each tier: two, three, then four to a row, less their share of the gaps
+const tileWidths = [
+  "sm:w-[calc((100%-1.2em)/2)]",
+  "sm:w-[calc((100%-2.4em)/3)]",
+  "sm:w-[calc((100%-3.6em)/4)]",
+];
 ---
 
 <Layout
   title={`Cocoa ${event.city}`}
   description={`Build your first personal website at Cocoa ${event.city}: ${event.weekday}, ${event.date}, at the Microsoft NERD Center in Cambridge.`}
 >
-  {/* The page's fonts, hosted here so the first paint doesn't wait on Google Fonts (the
-      @font-face rules are at the bottom of this file) */}
-  <Fragment slot="fonts">
-    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
-  </Fragment>
-
   <svg class="absolute size-0" aria-hidden="true">
     <defs>
       <path id="address-rule" d={addressRule} />
@@ -298,7 +315,7 @@ const roundel = wobblyOutline({
         </h1>
 
         <nav aria-label="On this page">
-          <ul class="mt-[var(--cloud-nav-offset)] flex flex-wrap justify-center gap-x-[1.25em] gap-y-2 font-display text-nav lg:-mr-[var(--cloud-outset)] lg:w-[var(--cloud-width)]">
+          <ul class="mt-[var(--cloud-nav-offset)] flex flex-wrap justify-center gap-x-[0.8em] gap-y-2 font-display text-nav lg:-mr-[var(--cloud-outset)] lg:w-[var(--cloud-width)] lg:pl-[1em]">
             {navLinks.map(({ label, href }) => (
               <li>
                 <a
@@ -319,11 +336,11 @@ const roundel = wobblyOutline({
         class="outline-none flex flex-1 flex-col items-center gap-[6vh] text-center lg:flex-row lg:justify-between lg:text-left"
       >
         <section class="flex flex-col items-center gap-[4vh] lg:items-start">
-          <h2 class="max-w-[20ch] font-display text-hero leading-tight text-balance">
+          <h2 class="max-w-[20ch] font-display text-hero leading-tight text-balance text-chocolate-700">
             Build your first personal website in {event.city}!
           </h2>
 
-          <p class="flex flex-wrap items-center justify-center gap-x-[0.75em] gap-y-1 text-hero-sub font-medium text-chocolate-500 lg:justify-start">
+          <p class="flex flex-wrap items-center justify-center gap-x-[0.75em] gap-y-1 text-hero-sub font-medium text-chocolate-700 lg:justify-start">
             <span>{event.date}</span>
             <svg
               viewBox="0 0 24 24"
@@ -601,7 +618,7 @@ const roundel = wobblyOutline({
               href={event.venue.mapsUrl}
               target="_blank"
               rel="noopener"
-              class="link mt-[0.7em] inline-block text-card-body font-semibold text-white hover:text-pastel-blue-300 focus-visible:text-pastel-blue-300"
+              class="link mt-[0.7em] inline-block text-card-body font-semibold text-white hover:text-pastel-blue-300 focus-visible:outline-chocolate-700"
             >
               Get directions →
               <span class="sr-only"> (opens in a new tab)</span>
@@ -690,54 +707,61 @@ const roundel = wobblyOutline({
       class="@container mx-auto max-w-page px-gutter py-[6vh]"
     >
       <Card
-        class="mx-auto max-w-2xl text-center lg:w-[46%] lg:max-w-none"
+        class="mx-auto max-w-2xl text-center lg:w-[67%] lg:max-w-none"
         data-reveal
       >
-        <h2 class="mb-[0.8em] font-display text-card-heading leading-tight">
-          {event.sponsors.length === 1
-            ? "Thanks to our sponsor!"
-            : "Thanks to our sponsors!"}
+        <h2 class="font-display text-card-heading leading-tight">
+          Thanks to our sponsors!
         </h2>
-        <ul class="mx-auto grid max-w-xs grid-cols-1 gap-[1.2em] sm:max-w-none sm:grid-cols-2">
-          {event.sponsors.map(({ name, href, logo: sponsorLogo, logoSize = "size-full", blurb }) => {
-            const Tile = href ? "a" : "div";
-            // With an odd number of sponsors, the last one is centred on its own row
-            return (
-              <li class="sm:last:odd:col-span-2 sm:last:odd:w-[calc(50%-0.6em)] sm:last:odd:justify-self-center">
-                <Tile
-                  {...(href && { href, target: "_blank", rel: "noopener" })}
-                  class:list={[
-                    "block rounded-[clamp(0.75rem,1.2cqw,1.5rem)]",
-                    href &&
-                      "transition-[rotate,scale] duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.02] focus-visible:outline-4 focus-visible:outline-offset-8 focus-visible:outline-chocolate-700",
-                  ]}
-                >
-                  <span class="relative isolate grid aspect-[5/2] min-h-0 w-full grid-rows-[minmax(0,1fr)] place-items-center px-[1.4em] py-[1em]">
-                    <Outline
-                      fill={sponsorLogo ? "fill-white" : "fill-gray-300"}
-                      class="[rx:clamp(0.75rem,1.2cqw,1.5rem)] [stroke-width:clamp(4px,0.4cqw,7px)]"
-                    />
-                    {sponsorLogo ? (
-                      <Image
-                        src={sponsorLogo}
-                        alt={name}
-                        width={480}
-                        class:list={[logoSize, "object-contain"]}
-                      />
-                    ) : (
-                      <span class="text-card-body font-semibold text-chocolate-700">
-                        {name}
+        {event.sponsorTiers.map((sponsors, tier) => (
+          <div class="mt-[1.2em]">
+            <h3 class="mb-[0.6em] font-display text-card-title leading-tight">
+              <span aria-hidden="true">{`<div ${tier + 1}>`}</span>
+              <span class="sr-only">Tier {tier + 1} sponsors</span>
+            </h3>
+            <ul role="list" class="mx-auto flex max-w-xs flex-wrap justify-center gap-[1.2em] sm:max-w-none">
+              {sponsors.map(({ name, href, logo: sponsorLogo, logoSize = "size-full", blurb }) => {
+                const Tile = href ? "a" : "div";
+                // An equal share of the row, less the gaps. A row that isn't full is centred
+                return (
+                  <li class:list={["w-full", tileWidths[tier]]}>
+                    <Tile
+                      {...(href && { href, target: "_blank", rel: "noopener" })}
+                      class:list={[
+                        "block rounded-[clamp(0.75rem,1.2cqw,1.5rem)]",
+                        href &&
+                          "transition-[rotate,scale] duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.02] focus-visible:outline-4 focus-visible:outline-offset-8 focus-visible:outline-chocolate-700",
+                      ]}
+                    >
+                      <span class="relative isolate grid aspect-[5/2] min-h-0 w-full grid-rows-[minmax(0,1fr)] place-items-center px-[1.4em] py-[1em]">
+                        <Outline
+                          fill={sponsorLogo ? "fill-white" : "fill-gray-300"}
+                          class="[rx:clamp(0.75rem,1.2cqw,1.5rem)] [stroke-width:clamp(4px,0.4cqw,7px)]"
+                        />
+                        {sponsorLogo ? (
+                          <Image
+                            src={sponsorLogo}
+                            alt={name}
+                            width={480}
+                            class:list={[logoSize, "object-contain"]}
+                          />
+                        ) : (
+                          <span class="text-card-body font-semibold text-chocolate-700">
+                            {name}
+                          </span>
+                        )}
                       </span>
+                      {href && <span class="sr-only"> (opens in a new tab)</span>}
+                    </Tile>
+                    {blurb && (
+                      <p class="mt-[0.5em] text-card-body leading-snug">{blurb}</p>
                     )}
-                  </span>
-                </Tile>
-                {blurb && (
-                  <p class="mt-[0.5em] text-card-body leading-snug">{blurb}</p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
       </Card>
     </section>
 
@@ -902,21 +926,8 @@ const roundel = wobblyOutline({
   <Footer />
 </Layout>
 
-{/* Only this page: its fonts, and nav links glide to their section instead of jumping */}
+{/* Only this page: nav links glide to their section instead of jumping */}
 <style is:global>
-  /* Latin only, like the page */
-  @font-face {
-    font-family: "Cherry Bomb One";
-    src: url("./fonts/cherry-bomb-one-latin.woff2") format("woff2");
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "Fredoka";
-    font-weight: 300 700;
-    src: url("./fonts/fredoka-latin.woff2") format("woff2");
-    font-display: swap;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

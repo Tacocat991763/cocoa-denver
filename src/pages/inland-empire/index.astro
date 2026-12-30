@@ -161,7 +161,7 @@ const navLinks = [
   { label: "Workshops", href: "#workshops" },
   { label: "Team", href: "#team" },
   { label: "Schedule", href: "#schedule" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Day of", href: "/day-of" },
 ];
 
 // ─── Organizers ─────────────────────────────────────────────────────────
@@ -243,12 +243,20 @@ const stackedScreens = [
       <header class="flex flex-col-reverse items-center gap-[3vh] lg:flex-row lg:items-start lg:justify-between">
         <h1 class="w-4/5 max-w-sm lg:mt-[5vh] lg:w-[min(calc(31*var(--page-vw)),63vh)] lg:max-w-none">
           <a href="https://cocoa.hackclub.com">
-            <Image src={logo} alt="Hack Club Cocoa" loading="eager" fetchpriority="high" class="h-auto w-full" />
+            <Image
+              src={logo}
+              alt="Hack Club Cocoa"
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 1024px) min(31vw, 63vh, 595px), min(80vw, 384px)"
+              loading="eager"
+              fetchpriority="high"
+              class="h-auto w-full"
+            />
           </a>
         </h1>
 
         <nav aria-label="On this page">
-          <ul class="mt-[var(--cloud-nav-offset)] flex flex-wrap justify-center gap-x-[1.25em] gap-y-2 font-display text-nav lg:-mr-[var(--cloud-outset)] lg:w-[var(--cloud-width)]">
+          <ul class="mt-[var(--cloud-nav-offset)] flex flex-wrap justify-center gap-x-[0.8em] gap-y-2 font-display text-nav lg:-mr-[var(--cloud-outset)] lg:w-[var(--cloud-width)] lg:pl-[1em]">
             {
               navLinks.map(({ label, href }) => (
                 <li>
@@ -564,6 +572,7 @@ const stackedScreens = [
                     src={src}
                     alt={`${name}, ${role.toLowerCase()} at Cocoa Inland Empire`}
                     frameWidth={240}
+                    fileWidth={600}
                     radius={120}
                     strokeWidth={5}
                     seed={880 + i * 3}
@@ -702,6 +711,7 @@ const stackedScreens = [
                     src={photo}
                     alt={alt}
                     frameWidth={374}
+                    fileWidth={800}
                     radius={30}
                     strokeWidth={6}
                     seed={845 + i}

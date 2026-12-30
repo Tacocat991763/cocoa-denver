@@ -17,8 +17,9 @@ interface Props {
    * near-straight line
    */
   frameWidth?: number;
-  /** The downloaded file's width in pixels, about twice its largest size on the page. The
-   *  original's width unless set */
+  /** The downloaded file's width in pixels, about twice its largest size on the page. 1200
+   *  unless set, so a photo straight from a camera doesn't ship at full size, and never wider
+   *  than the original */
   fileWidth?: number;
   class?: string;
   /** Marks the photo to scroll in (see the reveal styles in global.css) */
@@ -32,7 +33,7 @@ const {
   strokeWidth,
   seed,
   frameWidth = src.width,
-  fileWidth = src.width,
+  fileWidth = 1200,
   class: className,
   "data-reveal": reveal,
 } = Astro.props;

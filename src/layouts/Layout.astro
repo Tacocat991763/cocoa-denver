@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import displayFont from "../assets/fonts/cherry-bomb-one-latin.woff2?url";
+import bodyFont from "../assets/fonts/fredoka-latin.woff2?url";
 
 interface Props {
   title?: string;
@@ -17,15 +19,9 @@ const { title = "Hack Club Cocoa", description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {/* Warm up the map's tile host so it connects early (tiles are plain <img>, so no crossorigin) */}
     <link rel="preconnect" href="https://tile.openstreetmap.org" />
-    {/* A page that hosts its own copies of the fonts puts them in this slot instead */}
-    <slot name="fonts">
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@300..700&display=swap"
-        rel="stylesheet"
-      />
-    </slot>
+    {/* The fonts are hosted here (see global.css), so the first paint doesn't wait on Google Fonts */}
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {/*

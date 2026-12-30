@@ -45,6 +45,7 @@ const navLinks = [
   { label: "About", href: "#about" },
   { label: "Sign up", href: "#email" },
   { label: "FAQ", href: "#faq" },
+  { label: "Day of", href: "/day-of" },
 ];
 
 const aboutPhotos = [
@@ -259,7 +260,15 @@ const events = [
       >
         <h1 class="w-4/5 max-w-sm lg:mt-[5vh] lg:w-[min(calc(31*var(--page-vw)),63vh)] lg:max-w-none">
           <a href="/">
-            <Image src={logo} alt="Hack Club Cocoa" loading="eager" fetchpriority="high" class="h-auto w-full" />
+            <Image
+              src={logo}
+              alt="Hack Club Cocoa"
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 1024px) min(31vw, 63vh, 595px), min(80vw, 384px)"
+              loading="eager"
+              fetchpriority="high"
+              class="h-auto w-full"
+            />
           </a>
         </h1>
 
@@ -268,7 +277,7 @@ const events = [
             page gutter), and it drops to the cloud's middle. See --cloud-* in global.css. */}
         <nav aria-label="On this page">
           <ul
-            class="mt-[var(--cloud-nav-offset)] flex flex-wrap justify-center gap-x-[1.25em] gap-y-2 font-display text-nav lg:-mr-[var(--cloud-outset)] lg:w-[var(--cloud-width)]"
+            class="mt-[var(--cloud-nav-offset)] flex flex-wrap justify-center gap-x-[0.8em] gap-y-2 font-display text-nav lg:-mr-[var(--cloud-outset)] lg:w-[var(--cloud-width)] lg:pl-[1em]"
           >
             {
               navLinks.map(({ label, href }) => (
@@ -500,6 +509,11 @@ const events = [
           ))
         }
       </ul>
+
+      {/* The webring of sites made at Cocoa */}
+      <div class="mt-[6vh] flex justify-center lg:mt-[4cqw]">
+        <a href="/webring" class="btn btn-primary text-cta font-semibold" data-reveal>Explore the Cocoa Webring</a>
+      </div>
     </section>
 
     <section id="past-events" class="@container mx-auto max-w-page px-gutter py-[6vh]">
@@ -537,6 +551,7 @@ const events = [
                     src={photo}
                     alt={alt}
                     frameWidth={374}
+                    fileWidth={800}
                     radius={30}
                     strokeWidth={6}
                     seed={500 + i}
